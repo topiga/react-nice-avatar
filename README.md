@@ -83,7 +83,7 @@ The options can be passed into genConfig or as React props
 | `faceColor`    | string |         |                                              |                      |
 | `earSize`      | string |         | small, big                                   |                      |
 | `hairColor`    | string |         |                                              |                      |
-| `hairStyle`    | string |         | normal, thick, mohawk, womanLong, womanShort |                      |
+| `hairStyle`    | string |         | normal, thick, mohawk, womanLong, womanShort, bald, curly, afro, wavy, bun |                      |
 | `hairColorRandom` | boolean |  false   |                           | thick,mohawk default only be black |
 | `hatColor`     | string |         |                                              |                      |
 | `hatStyle`     | string |         | none, beanie, turban                         | Usually is none      |

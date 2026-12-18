@@ -7,6 +7,7 @@ type Style = {
 export type Sex = 'man' | 'woman'
 export type EarSize = 'small' | 'big'
 export type HairStyle = 'normal' | 'thick' | 'mohawk' | 'womanLong' | 'womanShort'
+  | 'bald' | 'curly' | 'afro' | 'wavy' | 'bun'
 export type HairStyleMan = 'normal' | 'thick' | 'mohawk'
 export type HairStyleWoman = 'normal' | 'womanLong' | 'womanShort'
 export type HatStyle = 'beanie' |'turban' | 'none'

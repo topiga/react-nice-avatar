@@ -3,6 +3,7 @@ import {
   GenConfigFunc,
   Sex,
   EarSize,
+  HairStyle,
   HairStyleMan,
   HairStyleWoman,
   HatStyle,
@@ -49,6 +50,10 @@ export const pickRandomFromList: PickRandomFromList = (data, { avoidList = [], u
 /**
  * Gennerate avatar configurations
  */
+export const hairStyles: HairStyle[] = [
+  "normal", "thick", "mohawk", "womanLong", "womanShort", "bald", "curly", "afro", "wavy", "bun"
+];
+
 interface DefaultOptions {
   sex: Sex[],
   faceColor: string[],

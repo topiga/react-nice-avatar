@@ -2,7 +2,7 @@ import React, { Component } from 'react'
 import PropTypes from 'prop-types'
 import classnames from 'classnames'
 
-import { defaultOptions } from "react-nice-avatar/utils"
+import { defaultOptions, hairStyles } from "react-nice-avatar/utils"
 import Face from "react-nice-avatar/face/index"
 import Hair from "react-nice-avatar/hair/index"
 import Hat from "react-nice-avatar/hat/index"
@@ -37,10 +37,9 @@ export default class AvatarEditor extends Component {
 
   // Modification on defaultOptions for convenient
   genDefaultOptions (opts) {
-    const hairSet = new Set(opts.hairStyleMan.concat(opts.hairStyleWoman))
     return {
       ...opts,
-      hairStyle: Array.from(hairSet)
+      hairStyle: hairStyles
     }
   }
 
@@ -95,7 +94,7 @@ export default class AvatarEditor extends Component {
           className="w-8 h-8 rounded-full p-2 mx-2"
           tip="Hair"
           switchConfig={this.switchConfig.bind(this, 'hairStyle', config.hairStyle)}>
-          <Hair style={config.hairStyle} color="#fff" colorRandom />
+          {config.hairStyle === 'bald' ? <Face color="#fff" /> : <Hair style={config.hairStyle} color="#fff" colorRandom />}
         </SectionWrapper>
         {/* Hat style */}
         <SectionWrapper

@@ -98,6 +98,13 @@ describe("utils", () => {
       expect(output.hairColor).not.toBe("#77311D");
     });
 
+    it("keeps the new hairstyles opt-in", () => {
+      expect(genConfig("Aa").hairStyle).toBe("normal");
+      for (const hairStyle of ["bald", "curly", "afro", "wavy", "bun"] as const) {
+        expect(genConfig({ hairStyle }).hairStyle).toBe(hairStyle);
+      }
+    });
+
     it("should only return man hairStyle for men", () => {
       const output = genConfig({
         sex: "man"

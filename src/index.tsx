@@ -3,10 +3,11 @@ import PropTypes from "prop-types";
 
 import type { NiceAvatarProps } from "./types"
 
-import { genConfig, defaultOptions } from "./utils";
+import { genConfig, defaultOptions, hairStyles } from "./utils";
 
 import Face from "./face";
 import Hair from "./hair";
+import Cut from "./hair/cut";
 import Hat from "./hat";
 import Ear from "./ear";
 import Eyebrow from "./eyebrow";
@@ -26,9 +27,7 @@ export default class ReactNiceAvatar extends Component<NiceAvatarProps> {
     faceColor: PropTypes.string,
     earSize: PropTypes.oneOf(defaultOptions.earSize),
     hairColor: PropTypes.string,
-    hairStyle: PropTypes.oneOf(
-      (defaultOptions.hairStyleMan as string[]).concat(defaultOptions.hairStyleWoman as string[])
-    ),
+    hairStyle: PropTypes.oneOf(hairStyles),
     hatColor: PropTypes.string,
     hatStyle: PropTypes.oneOf(defaultOptions.hatStyle),
     hairColorRandom: PropTypes.bool,
@@ -86,6 +85,7 @@ export default class ReactNiceAvatar extends Component<NiceAvatarProps> {
               width: "100%",
               height: "90%"
             }}>
+            {config.hatStyle === "none" && <Cut back style={config.hairStyle} color={config.hairColor} />}
             <Face color={config.faceColor} />
             <Hat
               color={config.hatColor}
