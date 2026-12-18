@@ -13,6 +13,7 @@ export type HatStyle = 'beanie' |'turban' | 'none'
 export type EyeStyle = 'circle' | 'oval' | 'smile'
 export type GlassesStyle = 'round' | 'square' | 'none'
 export type NoseStyle = 'short' | 'long' | 'round'
+export type FacialHairStyle = 'none' | 'stubble' | 'moustache' | 'shortBeard' | 'fullBeard'
 export type MouthStyle = 'laugh' | 'smile' | 'peace'
 export type ShirtStyle = 'hoody' | 'short' | 'polo'
 export type EyeBrowStyle = 'up' | 'upWoman'
@@ -30,6 +31,8 @@ export interface AvatarConfig {
   glassesStyle?: GlassesStyle,
   noseStyle?: NoseStyle,
   mouthStyle?: MouthStyle,
+  facialHairStyle?: FacialHairStyle,
+  facialHairColor?: string,
   shirtStyle?: ShirtStyle,
   shirtColor?: string,
   bgColor?: string,
@@ -47,7 +50,8 @@ export interface NiceAvatarProps extends AvatarConfig {
   shape?: "circle" | "rounded" | "square"
 }
 
-export type GenConfigFunc = (config?: AvatarFullConfig | string) => Required<AvatarFullConfig>
+type GeneratedConfig = Required<Omit<AvatarFullConfig, 'facialHairStyle' | 'facialHairColor'>> & AvatarFullConfig
+export type GenConfigFunc = (config?: AvatarFullConfig | string) => GeneratedConfig
 
 export declare const genConfig: GenConfigFunc
 

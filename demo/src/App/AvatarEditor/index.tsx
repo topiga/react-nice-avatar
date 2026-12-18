@@ -10,6 +10,8 @@ import Eyes from "react-nice-avatar/eyes/index"
 import Glasses from "react-nice-avatar/glasses/index"
 import Ear from "react-nice-avatar/ear/index"
 import Nose from "react-nice-avatar/nose/index"
+import FacialHair from "react-nice-avatar/facialHair"
+import { facialHairStyles } from "react-nice-avatar/utils"
 import Mouth from "react-nice-avatar/mouth/index"
 import Shirt from "react-nice-avatar/shirt/index"
 
@@ -32,6 +34,7 @@ export default class AvatarEditor extends Component {
       isCodeShow: false
     }
     this.myDefaultOptions = this.genDefaultOptions(defaultOptions)
+    this.myDefaultOptions.facialHairStyle = facialHairStyles
     this.shapes = ['circle', 'rounded', 'square']
   }
 
@@ -81,6 +84,7 @@ export default class AvatarEditor extends Component {
   render () {
     const { config, shape, download } = this.props
     const { isCodeShow } = this.state
+    const facialHair = config.facialHairStyle || 'none'
     return (
       <div className="AvatarEditor rounded-full px-3 py-2 flex items-center">
         {/* Face */}
@@ -138,6 +142,10 @@ export default class AvatarEditor extends Component {
           tip="Mouth"
           switchConfig={this.switchConfig.bind(this, 'mouthStyle', config.mouthStyle)}>
           <Mouth style={config.mouthStyle} color="#fff" />
+        </SectionWrapper>
+        <SectionWrapper className="w-8 h-8 rounded-full p-2 mx-2" tip={facialHair === 'none' ? 'Facial hair (None)' : 'Facial hair'}
+          switchConfig={this.switchConfig.bind(this, 'facialHairStyle', facialHair)}>
+          <FacialHair style="moustache" color="#fff" mouth={config.mouthStyle} />
         </SectionWrapper>
         {/* Shirt style */}
         <SectionWrapper

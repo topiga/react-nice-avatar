@@ -10,6 +10,7 @@ import {
   GlassesStyle,
   NoseStyle,
   MouthStyle,
+  FacialHairStyle,
   ShirtStyle,
   EyeBrowStyle,
 } from "./types"
@@ -96,6 +97,8 @@ export const defaultOptions: DefaultOptions = {
     "linear-gradient(45deg, #56b5f0 0%, #45ccb5 100%)"
   ]
 };
+
+export const facialHairStyles: FacialHairStyle[] = ["none", "stubble", "moustache", "shortBeard", "fullBeard"];
 
 const stringToHashCode = (str: string) : number => {
   if (str.length === 0) return 0
@@ -206,6 +209,11 @@ export const genConfig: GenConfigFunc = (userConfig = {}) => {
         ? pickByHashCode(hashCode, 'eyeBrowWoman') as EyeBrowStyle
         : pickRandomFromList(defaultOptions.eyeBrowWoman)
       : "up"
+  }
+
+  if (!isSeedConfig) {
+    if (userConfig.facialHairStyle) response.facialHairStyle = userConfig.facialHairStyle;
+    if (userConfig.facialHairColor) response.facialHairColor = userConfig.facialHairColor;
   }
 
   // Shirt color

@@ -119,6 +119,13 @@ describe("utils", () => {
       expect(output.eyeBrowStyle).toBe("up");
     });
 
+    it("preserves explicit facial hair options without adding keys to legacy seeds", () => {
+      const beard = { facialHairStyle: "fullBeard", facialHairColor: "#abc" } as const;
+      expect(genConfig("topiga")).not.toHaveProperty("facialHairStyle");
+      expect(genConfig()).not.toHaveProperty("facialHairStyle");
+      expect(genConfig(beard)).toMatchObject(beard);
+    });
+
     it("should have different color between shirt and hair/hat", () => {
       const output = genConfig({
         hairColor: defaultOptions.shirtColor[0],

@@ -14,6 +14,8 @@ import Eye from "./eyes";
 import Glasses from "./glasses";
 import Nose from "./nose";
 import Mouth from "./mouth";
+import FacialHair from "./facialHair";
+import { facialHairStyles } from "./utils";
 import Shirt from "./shirt";
 
 export default class ReactNiceAvatar extends Component<NiceAvatarProps> {
@@ -36,6 +38,8 @@ export default class ReactNiceAvatar extends Component<NiceAvatarProps> {
     glassesStyle: PropTypes.oneOf(defaultOptions.glassesStyle),
     noseStyle: PropTypes.oneOf(defaultOptions.noseStyle),
     mouthStyle: PropTypes.oneOf(defaultOptions.mouthStyle),
+    facialHairStyle: PropTypes.oneOf(facialHairStyles),
+    facialHairColor: PropTypes.string,
     shirtStyle: PropTypes.oneOf(defaultOptions.shirtStyle),
     shirtColor: PropTypes.string,
     bgColor: PropTypes.string,
@@ -45,6 +49,10 @@ export default class ReactNiceAvatar extends Component<NiceAvatarProps> {
   render() {
     const { id, className, style, shape = "circle", hairColorRandom = false } = this.props;
     const config = genConfig(this.props);
+
+    const beard = config.facialHairStyle;
+    const showBeard = beard && beard !== "none";
+    const shirt = <Shirt color={config.shirtColor} style={config.shirtStyle} />;
 
     // Background shape
     let borderRadius;
@@ -97,6 +105,11 @@ export default class ReactNiceAvatar extends Component<NiceAvatarProps> {
                 colorRandom={hairColorRandom} />
             }
 
+            {showBeard && <>
+              {shirt}
+              <FacialHair style={beard} color={config.facialHairColor || config.hairColor} mouth={config.mouthStyle} />
+            </>}
+
             {/* Face detail */}
             <div
               style={{
@@ -118,7 +131,7 @@ export default class ReactNiceAvatar extends Component<NiceAvatarProps> {
               <Mouth style={config.mouthStyle} />
             </div>
 
-            <Shirt color={config.shirtColor} style={config.shirtStyle} />
+            {!showBeard && shirt}
           </div>
         </div>
       </div>

@@ -91,6 +91,8 @@ The options can be passed into genConfig or as React props
 | `glassesStyle` | string |         | none, round, square                          | Usually is none      |
 | `noseStyle`    | string |         | short, long, round                           |                      |
 | `mouthStyle`   | string |         | laugh, smile, peace                          |                      |
+| `facialHairStyle` | string | none | none, stubble, moustache, shortBeard, fullBeard | |
+| `facialHairColor` | string | hairColor | | |
 | `shirtStyle`   | string |         | hoody, short, polo                           |                      |
 | `shirtColor`   | string |         |                                              |                      |
 | `bgColor`      | string |         |                                              |                      |
